@@ -2,732 +2,814 @@
 <html lang="zh-TW">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>蔡文國小資訊教育網</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Zen+Old+Mincho:wght@700&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            --ink: #17312f;
-            --forest: #1f6f54;
-            --leaf: #4f9d69;
-            --mint: #dff3e5;
-            --cream: #fbf7ed;
-            --gold: #e2a93b;
-            --sky: #277da1;
-            --coral: #d65a4a;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: "Noto Sans TC", sans-serif;
-            color: var(--ink);
-            background:
-                radial-gradient(circle at 9% 14%, rgba(226, 169, 59, 0.13), transparent 26rem),
-                radial-gradient(circle at 93% 10%, rgba(39, 125, 161, 0.12), transparent 24rem),
-                linear-gradient(180deg, #f8fbf6 0%, var(--cream) 44%, #eef7f2 100%);
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            pointer-events: none;
-            opacity: 0.32;
-            background-image:
-                linear-gradient(rgba(31, 111, 84, 0.08) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(31, 111, 84, 0.08) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: linear-gradient(180deg, black 0%, transparent 72%);
-        }
-
-        .display-font {
-            font-family: "Zen Old Mincho", "Noto Sans TC", serif;
-        }
-
-        .glass-nav {
-            background: rgba(251, 247, 237, 0.86);
-            border-bottom: 1px solid rgba(23, 49, 47, 0.1);
-            backdrop-filter: blur(20px);
-        }
-
-        .nav-link {
-            position: relative;
-            color: rgba(23, 49, 47, 0.78);
-            font-weight: 700;
-            transition: color 0.2s ease;
-        }
-
-        .nav-link::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -8px;
-            height: 2px;
-            transform: scaleX(0);
-            transform-origin: left;
-            background: var(--gold);
-            transition: transform 0.2s ease;
-        }
-
-        .nav-link:hover {
-            color: var(--forest);
-        }
-
-        .nav-link:hover::after {
-            transform: scaleX(1);
-        }
-
-        .hero-shell {
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-        }
-
-        .hero-shell::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: -2;
-            background:
-                linear-gradient(120deg, rgba(23, 49, 47, 0.9), rgba(31, 111, 84, 0.76)),
-                url("https://class.kh.edu.tw/sites/28380/album_file/1/IMG_6435_%E9%80%8F%E6%98%8E%E5%BA%95%E5%9C%96.png");
-            background-position: center;
-            background-size: 540px, 340px;
-            background-repeat: no-repeat;
-        }
-
-        .hero-shell::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            background-image:
-                linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0 1px, transparent 1px),
-                linear-gradient(45deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px);
-            background-size: 30px 30px;
-        }
-
-        .content-card {
-            border: 1px solid rgba(23, 49, 47, 0.1);
-            background: rgba(255, 255, 255, 0.78);
-            box-shadow: 0 24px 60px rgba(23, 49, 47, 0.09);
-            backdrop-filter: blur(14px);
-        }
-
-        .feature-card,
-        .topic-card,
-        .course-card,
-        .teacher-card {
-            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-        }
-
-        .feature-card:hover,
-        .topic-card:hover,
-        .course-card:hover,
-        .teacher-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 42px rgba(23, 49, 47, 0.14);
-            border-color: rgba(31, 111, 84, 0.28);
-        }
-
-        .section-kicker {
-            letter-spacing: 0.08em;
-        }
-
-        .modal {
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.22s ease;
-        }
-
-        .modal.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .modal-panel {
-            transform: translateY(18px) scale(0.98);
-            transition: transform 0.22s ease;
-        }
-
-        .modal.active .modal-panel {
-            transform: translateY(0) scale(1);
-        }
-
-        .reveal {
-            animation: revealUp 0.6s ease both;
-        }
-
-        @keyframes revealUp {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            .reveal,
-            .feature-card,
-            .topic-card,
-            .course-card,
-            .teacher-card,
-            .modal,
-            .modal-panel {
-                animation: none;
-                transition: none;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蔡文國小資訊教育網｜高雄市路竹區蔡文國民小學</title>
+  <meta name="description" content="高雄市路竹區蔡文國民小學資訊教育網，整合資訊素養主題、三至六年級資訊課程、課堂常用數位平台、iPad 教學資源與教師團隊介紹。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css?v=20261226" />
+  <script src="js/app.js?v=20261226" defer></script>
 </head>
 
-<body class="flex min-h-screen flex-col">
-    <nav class="glass-nav sticky top-0 z-40">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 lg:px-8">
-            <a href="#" class="flex items-center gap-3">
-                <span
-                    class="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
-                    <img src="https://class.kh.edu.tw/sites/28380/album_file/1/IMG_6435_%E9%80%8F%E6%98%8E%E5%BA%95%E5%9C%96.png"
-                        alt="蔡文國小校徽" class="h-10 w-10 object-contain">
-                </span>
-                <span>
-                    <span class="block text-base font-black tracking-wide text-[#17312f] md:text-lg">蔡文國小資訊教育網</span>
-                    <span class="block text-xs font-medium text-[#1f6f54]">Digital Learning at Tsai Wen Elementary</span>
-                </span>
-            </a>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
 
-            <div class="hidden items-center gap-8 lg:flex">
-                <a href="#literacy" class="nav-link">資訊素養</a>
-                <a href="#courses" class="nav-link">年級課程</a>
-                <a href="#resources" class="nav-link">學習資源</a>
-                <a href="#teachers" class="nav-link">教師團隊</a>
-                <button onclick="openModal('websites')"
-                    class="rounded-full bg-[#17312f] px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-emerald-900/20 transition hover:bg-[#1f6f54]">
-                    <i class="fa-solid fa-compass mr-2"></i>常用網站
-                </button>
-            </div>
+  <!-- 雙層置頂頁首：暖白印章列 + 深墨導覽列 -->
+  <header class="site-header">
+    <div class="top-masthead">
+      <div class="container masthead-inner">
+        <a href="#overview" class="brand-group">
+          <span class="seal-emblem" aria-hidden="true">資訊<br />教育</span>
+          <span class="brand-text">
+            <span class="brand-title">蔡文國小資訊教育網</span>
+            <span class="brand-subtitle">高雄市路竹區蔡文國民小學・Digital Learning at Tsai Wen Elementary</span>
+          </span>
+        </a>
 
-            <button id="mobile-menu-btn"
-                class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#17312f] shadow-sm ring-1 ring-black/10 lg:hidden"
-                aria-label="開啟選單">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+        <div class="masthead-actions no-print">
+          <button type="button" id="open-websites-btn" class="btn btn-primary" data-modal-key="websites">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+            <span>常用網站</span>
+          </button>
+          <button type="button" id="open-ipad-btn" class="btn btn-secondary" data-modal-key="ipad">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+            <span>iPad 使用</span>
+          </button>
+          <button type="button" id="print-page-btn" class="btn btn-secondary">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>列印本頁</span>
+          </button>
         </div>
 
-        <div id="mobile-menu" class="hidden border-t border-black/10 bg-[#fbf7ed] px-4 py-4 lg:hidden">
-            <div class="grid gap-2 text-sm font-bold">
-                <a href="#literacy" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white">資訊素養</a>
-                <a href="#courses" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white">年級課程</a>
-                <a href="#resources" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white">學習資源</a>
-                <a href="#teachers" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white">教師團隊</a>
-                <button onclick="handleMobileNavClick('websites')"
-                    class="rounded-xl bg-[#17312f] px-4 py-3 text-left text-white">常用網站</button>
-                <button onclick="handleMobileNavClick('ipad')"
-                    class="rounded-xl bg-[#1f6f54] px-4 py-3 text-left text-white">iPad 使用</button>
-            </div>
-        </div>
-    </nav>
-
-    <header class="hero-shell">
-        <div class="mx-auto grid min-h-[76vh] max-w-7xl items-center gap-10 px-4 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
-            <div class="reveal text-white">
-                <div
-                    class="mb-6 inline-flex items-center rounded-full border border-white/25 bg-white/12 px-4 py-2 text-sm font-bold text-emerald-50 backdrop-blur">
-                    <i class="fa-solid fa-shield-halved mr-2 text-[#e2a93b]"></i>
-                    安全、合理、合宜、合法
-                </div>
-                <h1 class="display-font max-w-3xl text-5xl leading-tight md:text-7xl">蔡文國小資訊教育網</h1>
-                <p class="mt-6 max-w-2xl text-xl leading-9 text-emerald-50 md:text-2xl">
-                    以資訊素養為核心，整合年級課程、數位工具與校園學習資源，陪伴孩子成為負責任的數位小公民。
-                </p>
-                <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-                    <a href="#courses"
-                        class="inline-flex items-center justify-center rounded-full bg-[#e2a93b] px-6 py-3 font-black text-[#17312f] shadow-xl shadow-black/20 transition hover:bg-[#f0bd58]">
-                        <i class="fa-solid fa-layer-group mr-2"></i>查看年級課程
-                    </a>
-                    <a href="#literacy"
-                        class="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/12 px-6 py-3 font-black text-white backdrop-blur transition hover:bg-white/20">
-                        <i class="fa-solid fa-seedling mr-2"></i>資訊素養主題
-                    </a>
-                </div>
-            </div>
-
-            <div class="reveal content-card rounded-[2rem] p-6" style="animation-delay: 0.15s;">
-                <div class="rounded-[1.5rem] bg-[#17312f] p-6 text-white">
-                    <p class="text-sm font-bold uppercase tracking-[0.16em] text-[#e2a93b]">Learning Dashboard</p>
-                    <h2 class="mt-3 text-2xl font-black">本學習網站提供</h2>
-                    <div class="mt-6 grid gap-4">
-                        <div class="flex items-center gap-4 rounded-2xl bg-white/10 p-4">
-                            <i class="fa-solid fa-graduation-cap text-2xl text-[#e2a93b]"></i>
-                            <div>
-                                <p class="font-black">三到六年級課程入口</p>
-                                <p class="text-sm text-emerald-50">整理學期主題、工具與教材連結。</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-4 rounded-2xl bg-white/10 p-4">
-                            <i class="fa-solid fa-user-shield text-2xl text-[#8bd3dd]"></i>
-                            <div>
-                                <p class="font-black">資訊安全與網路禮儀</p>
-                                <p class="text-sm text-emerald-50">建立保護自己、尊重他人的使用習慣。</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-4 rounded-2xl bg-white/10 p-4">
-                            <i class="fa-solid fa-link text-2xl text-[#ffb4a2]"></i>
-                            <div>
-                                <p class="font-black">常用工具與校園資源</p>
-                                <p class="text-sm text-emerald-50">快速抵達課堂常用平台與延伸資源。</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <main class="mx-auto w-full max-w-7xl flex-grow px-4 py-16 lg:px-8">
-        <section class="mb-20 grid gap-5 md:grid-cols-3">
-            <article class="feature-card content-card rounded-3xl p-6">
-                <span class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-2xl text-[#277da1]">
-                    <i class="fa-solid fa-fingerprint"></i>
-                </span>
-                <h2 class="text-xl font-black">保護隱私</h2>
-                <p class="mt-3 leading-7 text-slate-600">不隨意透露姓名、地址、電話與學校等個人資料，學會辨識安全的網路互動。</p>
-            </article>
-            <article class="feature-card content-card rounded-3xl p-6">
-                <span class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-2xl text-[#d65a4a]">
-                    <i class="fa-solid fa-comments"></i>
-                </span>
-                <h2 class="text-xl font-black">網路禮儀</h2>
-                <p class="mt-3 leading-7 text-slate-600">看不到對方表情時，更要小心用詞，讓線上溝通也能友善、清楚、有責任。</p>
-            </article>
-            <article class="feature-card content-card rounded-3xl p-6">
-                <span class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-2xl text-[#b7791f]">
-                    <i class="fa-solid fa-clock"></i>
-                </span>
-                <h2 class="text-xl font-black">適度使用</h2>
-                <p class="mt-3 leading-7 text-slate-600">落實 3010 原則，用眼 30 分鐘休息 10 分鐘，讓科技學習與身心健康並行。</p>
-            </article>
-        </section>
-
-        <section id="literacy" class="mb-20 scroll-mt-28">
-            <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-                <div>
-                    <p class="section-kicker text-sm font-black uppercase text-[#1f6f54]">Digital Citizenship</p>
-                    <h2 class="display-font mt-2 text-4xl text-[#17312f]">資訊素養主題</h2>
-                </div>
-                <p class="max-w-xl leading-7 text-slate-600">從行為規範、安全防護、反霸凌、智慧財產與健康使用建立完整的數位生活能力。</p>
-            </div>
-
-            <div class="grid gap-5 lg:grid-cols-5">
-                <article class="topic-card content-card rounded-3xl p-6 lg:col-span-2">
-                    <i class="fa-solid fa-comments mb-5 text-4xl text-indigo-500"></i>
-                    <h3 class="text-2xl font-black">網路禮儀 Netiquette</h3>
-                    <p class="mt-4 leading-7 text-slate-600">發言前先思考，尊重不同意見，不人身攻擊，也不轉傳未經證實的訊息。</p>
-                </article>
-                <article class="topic-card content-card rounded-3xl p-6 lg:col-span-3">
-                    <i class="fa-solid fa-lock mb-5 text-4xl text-[#277da1]"></i>
-                    <h3 class="text-2xl font-black">資訊安全 InfoSec</h3>
-                    <p class="mt-4 leading-7 text-slate-600">帳號密碼就像鑰匙，不任意分享；設定高強度密碼，避免點擊來路不明的連結或廣告。</p>
-                </article>
-                <article class="topic-card rounded-3xl border border-red-200 bg-red-50 p-6 lg:col-span-3">
-                    <i class="fa-solid fa-hand-holding-heart mb-5 text-4xl text-red-500"></i>
-                    <h3 class="text-2xl font-black text-red-800">向網路霸凌說 NO</h3>
-                    <div class="mt-5 grid gap-3 sm:grid-cols-3">
-                        <span class="rounded-2xl bg-white px-4 py-3 font-bold text-red-700">不看不聽</span>
-                        <span class="rounded-2xl bg-white px-4 py-3 font-bold text-red-700">截圖存證</span>
-                        <span class="rounded-2xl bg-white px-4 py-3 font-bold text-red-700">尋求協助</span>
-                    </div>
-                </article>
-                <article class="topic-card content-card rounded-3xl p-6">
-                    <i class="fa-solid fa-copyright mb-5 text-4xl text-purple-500"></i>
-                    <h3 class="text-xl font-black">智慧財產權</h3>
-                    <p class="mt-4 leading-7 text-slate-600">使用創用 CC 作品，引用資料註明出處。</p>
-                </article>
-                <article class="topic-card content-card rounded-3xl p-6">
-                    <i class="fa-solid fa-tree mb-5 text-4xl text-[#1f6f54]"></i>
-                    <h3 class="text-xl font-black">健康上網 3010</h3>
-                    <p class="mt-4 leading-7 text-slate-600">用眼 30 分鐘，休息 10 分鐘。</p>
-                </article>
-            </div>
-        </section>
-
-        <section id="courses" class="mb-20 scroll-mt-28">
-            <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-                <div>
-                    <p class="section-kicker text-sm font-black uppercase text-[#1f6f54]">Curriculum Map</p>
-                    <h2 class="display-font mt-2 text-4xl text-[#17312f]">年級課程入口</h2>
-                </div>
-                <p class="max-w-xl leading-7 text-slate-600">點選年級卡片即可查看上下學期課程主題、工具平台與相關教材。</p>
-            </div>
-
-            <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-                <button onclick="openModal('3')" class="course-card rounded-3xl border border-blue-200 bg-white p-6 text-left">
-                    <span class="text-sm font-black text-blue-600">Grade 3</span>
-                    <h3 class="mt-2 text-2xl font-black">三年級</h3>
-                    <p class="mt-3 leading-7 text-slate-600">創意貼圖秀、網路小玩咖</p>
-                    <span class="mt-7 inline-flex items-center font-black text-blue-700">查看內容 <i
-                            class="fa-solid fa-arrow-right ml-2"></i></span>
-                </button>
-                <button onclick="openModal('4')" class="course-card rounded-3xl border border-emerald-200 bg-white p-6 text-left">
-                    <span class="text-sm font-black text-emerald-600">Grade 4</span>
-                    <h3 class="mt-2 text-2xl font-black">四年級</h3>
-                    <p class="mt-3 leading-7 text-slate-600">i 路竹 e 遊趣、藝起玩科技</p>
-                    <span class="mt-7 inline-flex items-center font-black text-emerald-700">查看內容 <i
-                            class="fa-solid fa-arrow-right ml-2"></i></span>
-                </button>
-                <button onclick="openModal('5')" class="course-card rounded-3xl border border-amber-200 bg-white p-6 text-left">
-                    <span class="text-sm font-black text-amber-600">Grade 5</span>
-                    <h3 class="mt-2 text-2xl font-black">五年級</h3>
-                    <p class="mt-3 leading-7 text-slate-600">Scratch i 路竹、I 遊戲</p>
-                    <span class="mt-7 inline-flex items-center font-black text-amber-700">查看內容 <i
-                            class="fa-solid fa-arrow-right ml-2"></i></span>
-                </button>
-                <button onclick="openModal('6')" class="course-card rounded-3xl border border-rose-200 bg-white p-6 text-left">
-                    <span class="text-sm font-black text-rose-600">Grade 6</span>
-                    <h3 class="mt-2 text-2xl font-black">六年級</h3>
-                    <p class="mt-3 leading-7 text-slate-600">智慧農場、智慧小車、影片魔術師</p>
-                    <span class="mt-7 inline-flex items-center font-black text-rose-700">查看內容 <i
-                            class="fa-solid fa-arrow-right ml-2"></i></span>
-                </button>
-            </div>
-        </section>
-
-        <section id="resources" class="mb-20 scroll-mt-28">
-            <div class="rounded-[2rem] bg-[#17312f] p-7 text-white md:p-10">
-                <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-                    <div>
-                        <p class="section-kicker text-sm font-black uppercase text-[#e2a93b]">Trusted Resources</p>
-                        <h2 class="display-font mt-2 text-4xl">相關資源連結</h2>
-                        <p class="mt-5 leading-8 text-emerald-50">快速連到資訊安全、網路防護、反詐騙與課堂常用平台。</p>
-                    </div>
-                    <div class="grid gap-3 sm:grid-cols-2">
-                        <a href="https://eteacher.edu.tw/" target="_blank"
-                            class="rounded-2xl bg-white/10 px-5 py-4 font-bold transition hover:bg-white/18">
-                            <i class="fa-solid fa-shield-halved mr-2 text-[#e2a93b]"></i>教育部全民資安素養網
-                        </a>
-                        <a href="https://iwin.org.tw/" target="_blank"
-                            class="rounded-2xl bg-white/10 px-5 py-4 font-bold transition hover:bg-white/18">
-                            <i class="fa-solid fa-child-reaching mr-2 text-[#8bd3dd]"></i>iWIN 網路內容防護機構
-                        </a>
-                        <a href="https://165.npa.gov.tw/" target="_blank"
-                            class="rounded-2xl bg-white/10 px-5 py-4 font-bold transition hover:bg-white/18">
-                            <i class="fa-solid fa-phone-volume mr-2 text-[#ffb4a2]"></i>165 反詐騙諮詢專線
-                        </a>
-                        <button onclick="openModal('ipad')"
-                            class="rounded-2xl bg-white/10 px-5 py-4 text-left font-bold transition hover:bg-white/18">
-                            <i class="fa-solid fa-tablet-screen-button mr-2 text-[#dff3e5]"></i>iPad 使用
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="teachers" class="mb-12 scroll-mt-28">
-            <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-                <div>
-                    <p class="section-kicker text-sm font-black uppercase text-[#1f6f54]">Teaching Team</p>
-                    <h2 class="display-font mt-2 text-4xl text-[#17312f]">資訊教育教師團隊</h2>
-                </div>
-                <button onclick="openModal('teachers')"
-                    class="w-fit rounded-full bg-[#1f6f54] px-6 py-3 font-black text-white shadow-lg shadow-emerald-900/15 transition hover:bg-[#17312f]">
-                    <i class="fa-solid fa-users mr-2"></i>查看完整介紹
-                </button>
-            </div>
-
-            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-                <article class="teacher-card content-card rounded-3xl p-5 text-center">
-                    <i class="fa-solid fa-user-tie mb-4 text-4xl text-[#1f6f54]"></i>
-                    <h3 class="font-black">王昭欽 老師</h3>
-                </article>
-                <article class="teacher-card content-card rounded-3xl p-5 text-center">
-                    <i class="fa-solid fa-user-tie mb-4 text-4xl text-[#1f6f54]"></i>
-                    <h3 class="font-black">王鴻原 老師</h3>
-                </article>
-                <article class="teacher-card content-card rounded-3xl p-5 text-center">
-                    <i class="fa-solid fa-user-tie mb-4 text-4xl text-[#1f6f54]"></i>
-                    <h3 class="font-black">徐盛旺 老師</h3>
-                </article>
-                <article class="teacher-card content-card rounded-3xl p-5 text-center">
-                    <i class="fa-solid fa-user-tie mb-4 text-4xl text-[#1f6f54]"></i>
-                    <h3 class="font-black">鐘晨豪 老師</h3>
-                </article>
-                <a href="http://120.116.71.1/yu-chieh/index.html" target="_blank"
-                    class="teacher-card content-card rounded-3xl p-5 text-center">
-                    <span class="mx-auto mb-4 block h-20 w-20 overflow-hidden rounded-full border-4 border-white shadow-md">
-                        <img src="https://class.kh.edu.tw/sites/28380/album_file/1/IMG_20251121_083417.JPG_compressed_.JPEG"
-                            alt="楊煜傑老師" class="h-full w-full object-cover">
-                    </span>
-                    <h3 class="font-black">楊煜傑 老師</h3>
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <footer class="border-t border-black/10 bg-[#17312f] px-4 py-10 text-white">
-        <div class="mx-auto grid max-w-7xl gap-6 md:grid-cols-[1fr_auto] md:items-center">
-            <div>
-                <h2 class="text-xl font-black">高雄市路竹區蔡文國民小學</h2>
-                <p class="mt-2 text-sm text-emerald-50">資訊教育、資訊素養與數位學習資源整合網站</p>
-            </div>
-            <a href="https://www.tsw.kh.edu.tw" target="_blank"
-                class="inline-flex items-center justify-center rounded-full border border-white/25 px-5 py-3 font-bold transition hover:bg-white/10">
-                <i class="fa-solid fa-school mr-2"></i>前往學校網站
-            </a>
-        </div>
-    </footer>
-
-    <div id="resource-modal" class="modal fixed inset-0 z-50 flex items-center justify-center bg-[#17312f]/70 p-4 backdrop-blur-sm">
-        <div class="modal-panel max-h-[86vh] w-full max-w-4xl overflow-hidden rounded-[2rem] bg-[#fbf7ed] shadow-2xl">
-            <div class="flex items-center justify-between border-b border-black/10 bg-white px-6 py-5">
-                <h3 id="modal-title" class="text-xl font-black text-[#17312f] md:text-2xl">
-                    <i class="fa-solid fa-circle-info mr-2 text-[#1f6f54]"></i><span></span>
-                </h3>
-                <button onclick="closeModal()"
-                    class="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-[#17312f] transition hover:bg-slate-200"
-                    aria-label="關閉視窗">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div id="modal-body" class="max-h-[calc(86vh-84px)] overflow-y-auto p-6"></div>
-        </div>
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="mobile-menu-toggle no-print"
+          aria-label="開啟選單"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <script>
-        const btn = document.getElementById("mobile-menu-btn");
-        const menu = document.getElementById("mobile-menu");
-        const modal = document.getElementById("resource-modal");
-        const modalTitle = document.getElementById("modal-title").querySelector("span");
-        const modalBody = document.getElementById("modal-body");
+    <nav class="nav-bar no-print" aria-label="主要導覽">
+      <div class="container nav-bar-inner">
+        <a href="#overview" class="nav-tab is-active" data-nav-target="overview" aria-current="true">網站總覽</a>
+        <a href="#literacy" class="nav-tab" data-nav-target="literacy">資訊素養</a>
+        <a href="#courses" class="nav-tab" data-nav-target="courses">年級課程</a>
+        <a href="#resources" class="nav-tab" data-nav-target="resources">資源與平台</a>
+        <a href="#teachers" class="nav-tab" data-nav-target="teachers">教師團隊</a>
+        <span class="nav-meta">TSW-IT / GRADE 03-06</span>
+      </div>
+    </nav>
 
-        btn.addEventListener("click", () => {
-            menu.classList.toggle("hidden");
-        });
+    <div id="mobile-menu" class="mobile-drawer no-print" aria-label="行動版選單">
+      <div class="mobile-drawer-links">
+        <a href="#overview" class="mobile-drawer-link" data-mobile-close>網站總覽</a>
+        <a href="#literacy" class="mobile-drawer-link" data-mobile-close>資訊素養</a>
+        <a href="#courses" class="mobile-drawer-link" data-mobile-close>年級課程</a>
+        <a href="#resources" class="mobile-drawer-link" data-mobile-close>資源與平台</a>
+        <a href="#teachers" class="mobile-drawer-link" data-mobile-close>教師團隊</a>
+      </div>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn btn-primary" data-modal-key="websites" data-mobile-close>常用網站</button>
+        <button type="button" class="btn btn-secondary" data-modal-key="ipad" data-mobile-close>iPad 使用</button>
+        <button type="button" class="btn btn-secondary" data-print-trigger data-mobile-close>列印本頁</button>
+      </div>
+    </div>
+  </header>
 
-        function closeMobileMenu() {
-            menu.classList.add("hidden");
-        }
+  <!-- 官方 Hero 舞台 -->
+  <section id="overview" class="hero-stage" aria-labelledby="hero-heading">
+    <div class="container hero-inner">
+      <div>
+        <div class="hero-kicker">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span>安全、合理、合宜、合法</span>
+        </div>
 
-        function handleMobileNavClick(key) {
-            openModal(key);
-            closeMobileMenu();
-        }
+        <h1 id="hero-heading" class="hero-title">蔡文國小資訊教育網</h1>
 
-        function linkCard(href, icon, label, color = "text-[#1f6f54]") {
-            return `
-                <a href="${href}" target="_blank" class="flex items-center rounded-2xl border border-black/10 bg-white px-4 py-3 font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-                    <i class="${icon} ${color} mr-3 text-lg"></i>
-                    <span>${label}</span>
-                </a>
-            `;
-        }
+        <p class="hero-lead">
+          以資訊素養為核心，整合年級課程、數位工具與校園學習資源，陪伴孩子成為負責任的數位小公民。
+        </p>
 
-        function semesterBlock(color, icon, title, body, links = "") {
-            return `
-                <section class="rounded-3xl border border-black/10 bg-white p-5 shadow-sm">
-                    <div class="mb-4 flex items-start gap-4">
-                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${color.bg} ${color.text}">
-                            <i class="${icon} text-xl"></i>
-                        </span>
-                        <div>
-                            <h4 class="text-xl font-black ${color.text}">${title}</h4>
-                            <div class="mt-2 space-y-2 leading-7 text-slate-600">${body}</div>
-                        </div>
-                    </div>
-                    ${links ? `<div class="mt-5 grid gap-3 md:grid-cols-2">${links}</div>` : ""}
-                </section>
-            `;
-        }
+        <div class="hero-actions no-print">
+          <a href="#courses" class="btn btn-accent btn--lg">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span>查看年級課程</span>
+          </a>
+          <a href="#literacy" class="btn btn-ghost-light btn--lg">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>資訊素養主題</span>
+          </a>
+        </div>
 
-        const resources = {
-            "3": {
-                title: "三年級：創意貼圖秀與網路小玩咖",
-                content: `
-                    <div class="grid gap-5">
-                        ${semesterBlock(
-                    { bg: "bg-blue-100", text: "text-blue-700" },
-                    "fa-solid fa-paint-brush",
-                    "上學期：創意貼圖秀",
-                    `<p><strong>重點學習項目：</strong>滑鼠使用、正確開關機、小畫家基本工具操作，進行擬人化雞蛋與番茄貼圖製作。</p>
-                             <p><strong>適合網路教材：</strong>電腦繪圖教學影片與各類繪圖網站。</p>`
-                )}
-                        ${semesterBlock(
-                    { bg: "bg-indigo-100", text: "text-indigo-700" },
-                    "fa-solid fa-gamepad",
-                    "下學期：網路小玩咖",
-                    `<p><strong>學習資源：</strong>喜閱網、E-game、Google 搜尋引擎，練習關鍵字搜尋網頁、圖片與影片。</p>`,
-                    linkCard("https://mail.google.com/", "fa-solid fa-envelope", "Gmail", "text-indigo-600") +
-                    linkCard("https://meet.google.com/", "fa-solid fa-video", "Google Meet", "text-indigo-600") +
-                    linkCard("https://classroom.google.com/", "fa-solid fa-chalkboard-user", "Google Classroom", "text-indigo-600") +
-                    linkCard("https://reading.kh.edu.tw/", "fa-solid fa-book-open-reader", "喜閱網", "text-indigo-600") +
-                    linkCard("https://www.egame.kh.edu.tw/", "fa-solid fa-puzzle-piece", "E-game", "text-indigo-600") +
-                    linkCard("https://www.google.com/", "fa-brands fa-google", "Google 搜尋", "text-indigo-600")
-                )}
-                    </div>
-                `
-            },
-            "4": {
-                title: "四年級：i 路竹 e 遊趣與藝起玩科技",
-                content: `
-                    <div class="grid gap-5">
-                        ${semesterBlock(
-                    { bg: "bg-emerald-100", text: "text-emerald-700" },
-                    "fa-solid fa-map-location-dot",
-                    "上學期：i 路竹 e 遊趣",
-                    `<p><strong>應用軟體：</strong>Word，製作旅遊行程規畫表、插入圖片與版面編排。</p>`,
-                    linkCard("https://www.google.com.tw/maps", "fa-solid fa-map", "Google Map", "text-emerald-600") +
-                    linkCard("https://www.google.com/", "fa-brands fa-google", "Google 資料搜尋", "text-emerald-600")
-                )}
-                        ${semesterBlock(
-                    { bg: "bg-teal-100", text: "text-teal-700" },
-                    "fa-solid fa-palette",
-                    "下學期：藝起玩科技",
-                    `<p><strong>進階軟體：</strong>InkScape，進行手稿數位化與 LOGO 設計。</p>`,
-                    linkCard("https://www.canva.com/", "fa-solid fa-wand-magic-sparkles", "Canva", "text-teal-600") +
-                    linkCard("https://classroom.google.com/", "fa-solid fa-chalkboard-user", "Google Classroom", "text-teal-600") +
-                    linkCard("https://inkscape.org/zh-hant/", "fa-solid fa-pen-nib", "InkScape", "text-teal-600")
-                )}
-                    </div>
-                `
-            },
-            "5": {
-                title: "五年級：用 Scratch i 路竹與 I 遊戲",
-                content: `
-                    <div class="grid gap-5">
-                        ${semesterBlock(
-                    { bg: "bg-amber-100", text: "text-amber-700" },
-                    "fa-solid fa-cat",
-                    "上學期：用 Scratch i 路竹",
-                    `<p><strong>編程工具：</strong>Scratch，學習積木式程式編輯、序列與平行處理概念，完成在地特色動畫設計。</p>`,
-                    linkCard("https://www.google.com.tw/imghp", "fa-solid fa-images", "Google 圖片搜尋", "text-amber-600") +
-                    linkCard("https://www.youtube.com/", "fa-brands fa-youtube", "YouTube 動畫腳本觀摩", "text-amber-600")
-                )}
-                        ${semesterBlock(
-                    { bg: "bg-orange-100", text: "text-orange-700" },
-                    "fa-solid fa-gamepad",
-                    "下學期：用 Scratch I 遊戲",
-                    `<p><strong>核心應用：</strong>使用 Scratch 創作走迷宮、打地鼠與射擊遊戲。</p>
-                             <p><strong>適合網路教材：</strong>網路搜尋路竹四寶媒材。</p>`,
-                    linkCard("https://scratch.mit.edu/", "fa-solid fa-cat", "Scratch 官方網站", "text-orange-600")
-                )}
-                    </div>
-                `
-            },
-            "6": {
-                title: "六年級：智慧農場與影片魔術師",
-                content: `
-                    <div class="grid gap-5">
-                        ${semesterBlock(
-                    { bg: "bg-red-100", text: "text-red-700" },
-                    "fa-solid fa-seedling",
-                    "上學期：智慧農場創意應用",
-                    `<p><strong>核心技術：</strong>利用微控制器與感測器進行智慧農場自動灑水或餵食系統製作。</p>
-                             <p><strong>教材：</strong>教學影片與自編教材網站。</p>`,
-                    linkCard("https://makecode.microbit.org/", "fa-solid fa-code", "MakeCode", "text-red-600") +
-                    linkCard("https://microbit.org/", "fa-solid fa-microchip", "micro:bit 官方網站", "text-red-600")
-                )}
-                        ${semesterBlock(
-                    { bg: "bg-pink-100", text: "text-pink-700" },
-                    "fa-solid fa-film",
-                    "下學期：智慧小車與影片魔術師",
-                    `<p><strong>應用工具：</strong>MakeCode 智慧小車自動循跡控制程式，以及影片剪輯與創作工具。</p>`,
-                    linkCard("https://tw.cyberlink.com/products/powerdirector-video-editing-software/overview_zh_TW.html", "fa-solid fa-video", "威力導演", "text-pink-600") +
-                    linkCard("https://www.canva.com/", "fa-solid fa-wand-magic-sparkles", "Canva", "text-pink-600") +
-                    linkCard("https://www.youtube.com/", "fa-brands fa-youtube", "YouTube 影片與剪輯技巧", "text-pink-600")
-                )}
-                    </div>
-                `
-            },
-            ipad: {
-                title: "iPad 使用",
-                content: `
-                    <div class="rounded-3xl bg-white p-8 text-center shadow-sm">
-                        <i class="fa-solid fa-tablet-screen-button mb-4 text-5xl text-[#1f6f54]"></i>
-                        <h4 class="text-2xl font-black">iPad 相關教學資源整理中</h4>
-                        <p class="mt-3 text-slate-600">之後可以在這裡放入課堂常用 App、借用規範、操作影片與學生作品連結。</p>
-                    </div>
-                `
-            },
-            websites: {
-                title: "常用網站",
-                content: `
-                    <div class="grid gap-3 md:grid-cols-2">
-                        ${linkCard("https://mail.google.com/", "fa-solid fa-envelope", "Gmail")}
-                        ${linkCard("https://meet.google.com/", "fa-solid fa-video", "Google Meet")}
-                        ${linkCard("https://classroom.google.com/", "fa-solid fa-chalkboard-user", "Google Classroom")}
-                        ${linkCard("https://reading.kh.edu.tw/", "fa-solid fa-book-open-reader", "喜閱網")}
-                        ${linkCard("https://www.egame.kh.edu.tw/", "fa-solid fa-puzzle-piece", "E-game")}
-                        ${linkCard("https://www.google.com/", "fa-brands fa-google", "Google 搜尋")}
-                    </div>
-                `
-            },
-            teachers: {
-                title: "教師介紹",
-                content: `
-                    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                        ${["王昭欽 老師", "王鴻原 老師", "徐盛旺 老師", "鐘晨豪 老師"].map(name => `
-                            <article class="rounded-3xl border border-black/10 bg-white p-6 text-center shadow-sm">
-                                <i class="fa-solid fa-user-tie mb-4 text-5xl text-[#1f6f54]"></i>
-                                <h4 class="text-lg font-black">${name}</h4>
-                            </article>
-                        `).join("")}
-                        <a href="http://120.116.71.1/yu-chieh/index.html" target="_blank" class="rounded-3xl border border-black/10 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-                            <span class="mx-auto mb-4 block h-24 w-24 overflow-hidden rounded-full border-4 border-white shadow">
-                                <img src="https://class.kh.edu.tw/sites/28380/album_file/1/IMG_20251121_083417.JPG_compressed_.JPEG" alt="楊煜傑老師" class="h-full w-full object-cover">
-                            </span>
-                            <h4 class="text-lg font-black">楊煜傑 老師</h4>
-                            <p class="mt-2 text-sm text-[#1f6f54]">前往個人網站</p>
-                        </a>
-                    </div>
-                `
-            }
-        };
+        <div class="hero-meta-row">
+          <div class="hero-meta-item">
+            <strong>CURRICULUM</strong>
+            <span>三至六年級上下學期完整銜接</span>
+          </div>
+          <div class="hero-meta-item">
+            <strong>PRINCIPLES</strong>
+            <span>數位倫理、資安防護、健康上網</span>
+          </div>
+          <div class="hero-meta-item">
+            <strong>SCHOOL</strong>
+            <span>高雄市路竹區蔡文國民小學</span>
+          </div>
+        </div>
+      </div>
 
-        function openModal(key) {
-            const data = resources[key];
-            if (!data) return;
-            modalTitle.textContent = data.title;
-            modalBody.innerHTML = data.content;
-            modal.classList.add("active");
-            document.body.style.overflow = "hidden";
-        }
+      <aside class="hero-brief-card" aria-label="學習網站導覽摘要">
+        <div class="hero-brief-head">
+          <span class="school-emblem-frame">
+            <img
+              src="https://class.kh.edu.tw/sites/28380/album_file/1/IMG_6435_%E9%80%8F%E6%98%8E%E5%BA%95%E5%9C%96.png"
+              alt="蔡文國小校徽"
+            />
+          </span>
+          <div>
+            <p class="hero-brief-eyebrow">Learning Dashboard</p>
+            <h2 class="hero-brief-title">本學習網站提供</h2>
+          </div>
+        </div>
 
-        function closeModal() {
-            modal.classList.remove("active");
-            document.body.style.overflow = "";
-        }
+        <ul class="hero-brief-list">
+          <li class="hero-brief-item">
+            <span class="hero-brief-icon">
+              <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>三到六年級課程入口</h3>
+              <p>整理學期主題、工具與教材連結。</p>
+            </div>
+          </li>
+          <li class="hero-brief-item">
+            <span class="hero-brief-icon hero-brief-icon--navy">
+              <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <rect x="9" y="10" width="6" height="5" rx="1"></rect>
+                <path d="M10 10V8a2 2 0 1 1 4 0v2"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>資訊安全與網路禮儀</h3>
+              <p>建立保護自己、尊重他人的使用習慣。</p>
+            </div>
+          </li>
+          <li class="hero-brief-item">
+            <span class="hero-brief-icon hero-brief-icon--vermilion">
+              <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>常用工具與校園資源</h3>
+              <p>快速抵達課堂常用平台與延伸資源。</p>
+            </div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
 
-        modal.addEventListener("click", (event) => {
-            if (event.target === modal) closeModal();
-        });
+  <main id="main-content" class="container page-main">
+    <!-- KPI 數據摘要帶 -->
+    <section class="kpi-grid" aria-label="網站核心指標">
+      <div class="kpi-card">
+        <div class="kpi-label">課程涵蓋年級</div>
+        <div class="kpi-value">3-6</div>
+        <div class="kpi-note">中高年級上下學期架構</div>
+      </div>
+      <div class="kpi-card kpi-card--jade">
+        <div class="kpi-label">資訊素養主題</div>
+        <div class="kpi-value">5</div>
+        <div class="kpi-note">涵蓋禮儀、資安與健康上網</div>
+      </div>
+      <div class="kpi-card kpi-card--brass">
+        <div class="kpi-label">健康用眼原則</div>
+        <div class="kpi-value">3010</div>
+        <div class="kpi-note">用眼 30 分鐘休息 10 分鐘</div>
+      </div>
+      <div class="kpi-card kpi-card--vermilion">
+        <div class="kpi-label">資訊教師團隊</div>
+        <div class="kpi-value">5</div>
+        <div class="kpi-note">共同規畫校園數位教學</div>
+      </div>
+    </section>
 
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") closeModal();
-        });
-    </script>
+    <!-- 三大數位公民核心守則 -->
+    <section class="principles-grid" aria-label="數位公民核心守則">
+      <article class="paper-card paper-card--interactive principle-card">
+        <div class="principle-head">
+          <span class="icon-tile icon-tile--navy">
+            <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path>
+              <path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path>
+              <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path>
+              <path d="M2 12a10 10 0 0 1 18-6"></path>
+              <path d="M2 16h.01"></path>
+              <path d="M21.8 16c.2-2 .131-5.354 0-6"></path>
+              <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"></path>
+              <path d="M8.65 22c.21-.66.45-1.32.57-2"></path>
+              <path d="M9 6.8a6 6 0 0 1 9 5.2v2"></path>
+            </svg>
+          </span>
+          <h2 class="principle-title">保護隱私</h2>
+        </div>
+        <p>不隨意透露姓名、地址、電話與學校等個人資料，學會辨識安全的網路互動。</p>
+      </article>
+
+      <article class="paper-card paper-card--interactive principle-card">
+        <div class="principle-head">
+          <span class="icon-tile icon-tile--vermilion">
+            <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </span>
+          <h2 class="principle-title">網路禮儀</h2>
+        </div>
+        <p>看不到對方表情時，更要小心用詞，讓線上溝通也能友善、清楚、有責任。</p>
+      </article>
+
+      <article class="paper-card paper-card--interactive principle-card">
+        <div class="principle-head">
+          <span class="icon-tile icon-tile--brass">
+            <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 15"></polyline>
+            </svg>
+          </span>
+          <h2 class="principle-title">適度使用</h2>
+        </div>
+        <p>落實 3010 原則，用眼 30 分鐘休息 10 分鐘，讓科技學習與身心健康並行。</p>
+      </article>
+    </section>
+
+    <!-- 資訊素養主題 -->
+    <section id="literacy" class="section-block" aria-labelledby="literacy-heading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Digital Citizenship</p>
+          <h2 id="literacy-heading" class="section-title">資訊素養主題</h2>
+        </div>
+        <p class="section-desc">從行為規範、安全防護、反霸凌、智慧財產與健康使用建立完整的數位生活能力。</p>
+      </div>
+
+      <div class="literacy-grid">
+        <article class="paper-card topic-card topic-card--span-5">
+          <div class="topic-card-top">
+            <div>
+              <span class="topic-en">Netiquette</span>
+              <h3 class="topic-title">網路禮儀 Netiquette</h3>
+            </div>
+            <span class="icon-tile icon-tile--navy">
+              <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2v5Z"></path>
+                <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"></path>
+              </svg>
+            </span>
+          </div>
+          <p class="topic-body">發言前先思考，尊重不同意見，不人身攻擊，也不轉傳未經證實的訊息。</p>
+        </article>
+
+        <article class="paper-card topic-card topic-card--span-7">
+          <div class="topic-card-top">
+            <div>
+              <span class="topic-en">Information Security</span>
+              <h3 class="topic-title">資訊安全 InfoSec</h3>
+            </div>
+            <span class="icon-tile icon-tile--navy">
+              <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+          </div>
+          <p class="topic-body">帳號密碼就像鑰匙，不任意分享；設定高強度密碼，避免點擊來路不明的連結或廣告。</p>
+        </article>
+
+        <article class="paper-card topic-card topic-card--alert topic-card--span-6">
+          <div class="topic-card-top">
+            <div>
+              <span class="badge badge--vermilion">重要提醒</span>
+              <h3 class="topic-title" style="margin-top: 0.45rem;">向網路霸凌說 NO</h3>
+            </div>
+            <span class="icon-tile icon-tile--vermilion">
+              <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </span>
+          </div>
+          <div class="topic-steps">
+            <div class="step-box">
+              <span class="step-num">STEP 01</span>
+              <span class="step-label">不看不聽</span>
+            </div>
+            <div class="step-box">
+              <span class="step-num">STEP 02</span>
+              <span class="step-label">截圖存證</span>
+            </div>
+            <div class="step-box">
+              <span class="step-num">STEP 03</span>
+              <span class="step-label">尋求協助</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="paper-card topic-card topic-card--span-3">
+          <div class="topic-card-top">
+            <div>
+              <span class="topic-en">Copyright</span>
+              <h3 class="topic-title">智慧財產權</h3>
+            </div>
+            <span class="icon-tile icon-tile--plum">
+              <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M14.83 14.83a4 4 0 1 1 0-5.66"></path>
+              </svg>
+            </span>
+          </div>
+          <p class="topic-body">使用創用 CC 作品，引用資料註明出處。</p>
+        </article>
+
+        <article class="paper-card topic-card topic-card--span-3">
+          <div class="topic-card-top">
+            <div>
+              <span class="topic-en">Digital Wellness</span>
+              <h3 class="topic-title">健康上網 3010</h3>
+            </div>
+            <span class="icon-tile icon-tile--jade">
+              <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22c4-2 8-5.6 8-11V5l-8-3-8 3v6c0 5.4 4 9 8 11z"></path>
+                <path d="M12 8v8"></path>
+                <path d="M8 12h8"></path>
+              </svg>
+            </span>
+          </div>
+          <p class="topic-body">用眼 30 分鐘，休息 10 分鐘。</p>
+          <div class="health-metric">
+            <strong>30 / 10</strong>
+            <span>規律護眼</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 年級課程入口（卡片 / 全校課程總表雙視圖） -->
+    <section id="courses" class="section-block" aria-labelledby="courses-heading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Curriculum Map</p>
+          <h2 id="courses-heading" class="section-title">年級課程入口</h2>
+        </div>
+
+        <div class="section-header-right no-print">
+          <div class="paper-switcher" role="group" aria-label="課程檢視模式切換">
+            <button type="button" id="view-cards-btn" class="paper-switch-btn is-active" aria-pressed="true">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>年級卡片</span>
+            </button>
+            <button type="button" id="view-table-btn" class="paper-switch-btn" aria-pressed="false">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="3" y1="15" x2="21" y2="15"></line>
+                <line x1="9" y1="9" x2="9" y2="21"></line>
+              </svg>
+              <span>全校課程總表</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-desc" style="max-width: none; margin-bottom: 1.15rem;">點選年級卡片即可查看上下學期課程主題、工具平台與相關教材；列印本頁時將自動輸出全校課程總表。</p>
+
+      <!-- 視圖 A：年級卡片 -->
+      <div id="courses-cards-view" class="courses-grid">
+        <button type="button" class="course-card course-card--navy" data-modal-key="3">
+          <div class="course-code-row">
+            <span class="course-code">GRADE 03</span>
+            <span class="badge badge--navy">基礎操作</span>
+          </div>
+          <h3 class="course-grade-title">三年級</h3>
+          <p class="course-summary">創意貼圖秀、網路小玩咖</p>
+          <div class="course-tags">
+            <span class="badge badge--navy">小畫家</span>
+            <span class="badge badge--navy">喜閱網</span>
+            <span class="badge badge--navy">E-game</span>
+          </div>
+          <span class="course-action">
+            <span>查看課程內容</span>
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" class="course-card course-card--jade" data-modal-key="4">
+          <div class="course-code-row">
+            <span class="course-code">GRADE 04</span>
+            <span class="badge badge--jade">文書設計</span>
+          </div>
+          <h3 class="course-grade-title">四年級</h3>
+          <p class="course-summary">i 路竹 e 遊趣、藝起玩科技</p>
+          <div class="course-tags">
+            <span class="badge badge--jade">Word</span>
+            <span class="badge badge--jade">InkScape</span>
+            <span class="badge badge--jade">Canva</span>
+          </div>
+          <span class="course-action">
+            <span>查看課程內容</span>
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" class="course-card course-card--brass" data-modal-key="5">
+          <div class="course-code-row">
+            <span class="course-code">GRADE 05</span>
+            <span class="badge badge--brass">程式邏輯</span>
+          </div>
+          <h3 class="course-grade-title">五年級</h3>
+          <p class="course-summary">Scratch i 路竹、I 遊戲</p>
+          <div class="course-tags">
+            <span class="badge badge--brass">Scratch</span>
+            <span class="badge badge--brass">動畫腳本</span>
+            <span class="badge badge--brass">遊戲設計</span>
+          </div>
+          <span class="course-action">
+            <span>查看課程內容</span>
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" class="course-card course-card--vermilion" data-modal-key="6">
+          <div class="course-code-row">
+            <span class="course-code">GRADE 06</span>
+            <span class="badge badge--vermilion">專題實作</span>
+          </div>
+          <h3 class="course-grade-title">六年級</h3>
+          <p class="course-summary">智慧農場、智慧小車、影片魔術師</p>
+          <div class="course-tags">
+            <span class="badge badge--vermilion">micro:bit</span>
+            <span class="badge badge--vermilion">MakeCode</span>
+            <span class="badge badge--vermilion">威力導演</span>
+          </div>
+          <span class="course-action">
+            <span>查看課程內容</span>
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- 視圖 B：全校課程總表（由 app.js 依結構化資料動態同步渲染，亦供 A4 列印輸出） -->
+      <div id="courses-table-view" class="paper-card table-card" hidden>
+        <div class="table-scroll">
+          <table class="curriculum-table" aria-label="三至六年級資訊課程總表">
+            <thead>
+              <tr>
+                <th scope="col">年級</th>
+                <th scope="col">上學期主題與重點</th>
+                <th scope="col">下學期主題與重點</th>
+                <th scope="col">主要工具與平台</th>
+                <th scope="col" class="no-print">詳情</th>
+              </tr>
+            </thead>
+            <tbody id="curriculum-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 相關資源連結與常用網站快選 -->
+    <section id="resources" class="section-block" aria-labelledby="resources-heading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Trusted Resources</p>
+          <h2 id="resources-heading" class="section-title">相關資源連結與常用平台</h2>
+        </div>
+        <p class="section-desc">快速連到資訊安全、網路防護、反詐騙專線與課堂常用學習網站，支援關鍵字篩選與複製網址。</p>
+      </div>
+
+      <div class="resources-layout">
+        <!-- 官方資安與防護資源 -->
+        <div class="paper-card resources-panel">
+          <div class="panel-heading">
+            <h3>安全防護與載具指引</h3>
+            <span class="badge badge--navy">官方資源</span>
+          </div>
+          <p class="panel-subtitle">遇有網路安全疑問、不當內容或可疑詐騙訊息時，請參考以下主管機關與校園入口。</p>
+
+          <div class="official-links-list">
+            <a href="https://eteacher.edu.tw/" target="_blank" rel="noopener noreferrer" class="official-link-item">
+              <span class="icon-tile icon-tile--navy">
+                <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </span>
+              <span class="official-link-body">
+                <span class="official-link-title">教育部全民資安素養網</span>
+                <span class="official-link-meta">eteacher.edu.tw</span>
+              </span>
+              <svg class="icon-svg official-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+
+            <a href="https://iwin.org.tw/" target="_blank" rel="noopener noreferrer" class="official-link-item">
+              <span class="icon-tile icon-tile--jade">
+                <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </span>
+              <span class="official-link-body">
+                <span class="official-link-title">iWIN 網路內容防護機構</span>
+                <span class="official-link-meta">iwin.org.tw</span>
+              </span>
+              <svg class="icon-svg official-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+
+            <a href="https://165.npa.gov.tw/" target="_blank" rel="noopener noreferrer" class="official-link-item">
+              <span class="icon-tile icon-tile--vermilion">
+                <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </span>
+              <span class="official-link-body">
+                <span class="official-link-title">165 反詐騙諮詢專線</span>
+                <span class="official-link-meta">165.npa.gov.tw</span>
+              </span>
+              <svg class="icon-svg official-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+
+            <button type="button" class="official-link-item" data-modal-key="ipad">
+              <span class="icon-tile icon-tile--brass">
+                <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </span>
+              <span class="official-link-body">
+                <span class="official-link-title">iPad 使用</span>
+                <span class="official-link-meta">校園平板教學資源與借用說明（整理中）</span>
+              </span>
+              <svg class="icon-svg official-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 課堂常用網站快選面板 -->
+        <div class="paper-card resources-panel">
+          <div class="panel-heading">
+            <h3>課堂常用網站快選</h3>
+            <span id="website-count-badge" class="badge badge--jade badge--mono">6 項平台</span>
+          </div>
+
+          <div class="search-field-wrap no-print">
+            <label for="website-search-input" class="sr-only">搜尋常用網站名稱或用途</label>
+            <svg class="icon-svg search-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="website-search-input"
+              class="form-input form-input--with-icon"
+              placeholder="輸入關鍵字篩選（例如：Google、閱讀、遊戲）"
+              autocomplete="off"
+            />
+          </div>
+
+          <div id="website-quick-grid" class="quick-sites-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 資訊教育教師團隊 -->
+    <section id="teachers" class="section-block" aria-labelledby="teachers-heading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Teaching Team</p>
+          <h2 id="teachers-heading" class="section-title">資訊教育教師團隊</h2>
+        </div>
+
+        <button type="button" id="open-teachers-btn" class="btn btn-primary no-print" data-modal-key="teachers">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>查看完整介紹</span>
+        </button>
+      </div>
+
+      <div class="teachers-grid">
+        <article class="paper-card teacher-card">
+          <span class="teacher-avatar" aria-hidden="true">
+            <svg class="icon-svg icon-svg--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <h3 class="teacher-name">王昭欽 老師</h3>
+          <span class="teacher-role">資訊教育教師</span>
+        </article>
+
+        <article class="paper-card teacher-card">
+          <span class="teacher-avatar" aria-hidden="true">
+            <svg class="icon-svg icon-svg--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <h3 class="teacher-name">王鴻原 老師</h3>
+          <span class="teacher-role">資訊教育教師</span>
+        </article>
+
+        <article class="paper-card teacher-card">
+          <span class="teacher-avatar" aria-hidden="true">
+            <svg class="icon-svg icon-svg--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <h3 class="teacher-name">徐盛旺 老師</h3>
+          <span class="teacher-role">資訊教育教師</span>
+        </article>
+
+        <article class="paper-card teacher-card">
+          <span class="teacher-avatar" aria-hidden="true">
+            <svg class="icon-svg icon-svg--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <h3 class="teacher-name">鐘晨豪 老師</h3>
+          <span class="teacher-role">資訊教育教師</span>
+        </article>
+
+        <a
+          href="http://120.116.71.1/yu-chieh/index.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="paper-card paper-card--interactive teacher-card"
+        >
+          <span class="teacher-avatar teacher-avatar--photo">
+            <img
+              src="https://class.kh.edu.tw/sites/28380/album_file/1/IMG_20251121_083417.JPG_compressed_.JPEG"
+              alt="楊煜傑老師"
+            />
+          </span>
+          <h3 class="teacher-name">楊煜傑 老師</h3>
+          <span class="teacher-role">資訊教育教師</span>
+          <span class="teacher-link-hint no-print">
+            <span>前往個人網站</span>
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 校務深墨頁尾 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="footer-emblem">
+            <img
+              src="https://class.kh.edu.tw/sites/28380/album_file/1/IMG_6435_%E9%80%8F%E6%98%8E%E5%BA%95%E5%9C%96.png"
+              alt="蔡文國小校徽"
+            />
+          </span>
+          <div>
+            <h2 class="footer-title">高雄市路竹區蔡文國民小學</h2>
+            <p class="footer-desc">資訊教育、資訊素養與數位學習資源整合網站</p>
+          </div>
+        </div>
+
+        <a
+          href="https://www.tsw.kh.edu.tw"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-ghost-light no-print"
+        >
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 21h18"></path>
+            <path d="M5 21V7l7-4 7 4v14"></path>
+            <path d="M9 21v-4a3 3 0 0 1 6 0v4"></path>
+          </svg>
+          <span>前往學校網站</span>
+        </a>
+      </div>
+
+      <div class="footer-copy">
+        <span>本網站採用蔡文國小校務統一「紙質深藍朱紅」視覺規範建置。</span>
+        <span class="footer-copy-mono">tsw.kh.edu.tw</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 全域 Modal 對話框 -->
+  <div id="resource-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">
+          <svg class="icon-svg" style="color: var(--navy);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span id="modal-title-text">資訊說明</span>
+        </h3>
+        <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="關閉視窗">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <span class="modal-footer-note">按 Esc 鍵或點擊視窗外側即可關閉。</span>
+        <button type="button" id="modal-footer-close-btn" class="btn btn-secondary">關閉視窗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右下角 Toast 通知堆疊 -->
+  <div id="toast-stack" class="toast-stack no-print" aria-live="polite" aria-atomic="true"></div>
 </body>
 
 </html>
