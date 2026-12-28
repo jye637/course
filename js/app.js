@@ -161,6 +161,12 @@
         tone: "jade",
         modalTitle: "四年級：i 路竹 e 遊趣與藝起玩科技",
         toolsSummary: "Word、Google Map、Canva、InkScape",
+        coursePortal: {
+          label: "四年級資訊課程網站",
+          href: "https://jye637.synology.me/yu-chieh/it-courses/grade4/",
+          domain: "jye637.synology.me/yu-chieh/it-courses/grade4/",
+          description: "完整單元教材、課堂操作指引與學習資源。"
+        },
         semesters: [
           {
             tone: "jade",
@@ -232,6 +238,12 @@
         tone: "vermilion",
         modalTitle: "六年級：智慧農場與影片魔術師",
         toolsSummary: "MakeCode、micro:bit、威力導演、Canva",
+        coursePortal: {
+          label: "六年級資訊課程網站",
+          href: "https://jye637.synology.me/yu-chieh/it-courses/grade6/",
+          domain: "jye637.synology.me/yu-chieh/it-courses/grade6/",
+          description: "完整單元教材、課堂操作指引與學習資源。"
+        },
         semesters: [
           {
             tone: "vermilion",
@@ -410,11 +422,23 @@
         const g = SITE_DATA.grades[gradeKey];
         const first = g.semesters[0];
         const second = g.semesters[1];
+        const portal = g.coursePortal;
+        const printUrlHtml = portal
+          ? '<span class="print-only-url">' + escapeHtml(portal.href) + "</span>"
+          : "";
+        const portalActionHtml = portal
+          ? '<a href="' +
+            escapeHtml(portal.href) +
+            '" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn--sm"><span>課程網站</span>' +
+            ICONS.external +
+            "</a>"
+          : "";
         return (
           "<tr>" +
           '<td class="table-grade-cell">' +
           '<span class="table-grade-name">' + escapeHtml(g.gradeLabel) + "</span>" +
           '<span class="table-grade-code">' + escapeHtml(g.code) + "</span>" +
+          printUrlHtml +
           "</td>" +
           "<td>" +
           '<span class="table-topic-title">' + escapeHtml(first.title.replace(/^上學期：/, "")) + "</span>" +
@@ -426,7 +450,10 @@
           "</td>" +
           "<td>" + escapeHtml(g.toolsSummary) + "</td>" +
           '<td class="no-print">' +
+          '<div class="table-actions">' +
           '<button type="button" class="btn btn-secondary btn--sm" data-modal-key="' + escapeHtml(gradeKey) + '">查看教材</button>' +
+          portalActionHtml +
+          "</div>" +
           "</td>" +
           "</tr>"
         );
@@ -516,8 +543,38 @@
   function buildModalPayload(key) {
     if (Object.prototype.hasOwnProperty.call(SITE_DATA.grades, key)) {
       const grade = SITE_DATA.grades[key];
+      const portal = grade.coursePortal;
+      const portalBannerHtml = portal
+        ? '<section class="course-portal-banner ' +
+          toneToSemesterClass(grade.tone) +
+          '">' +
+          '<div class="course-portal-info">' +
+          '<span class="badge badge--navy">專屬課程網站</span>' +
+          '<h4 class="course-portal-title">' + escapeHtml(portal.label) + "</h4>" +
+          '<p class="course-portal-desc">' + escapeHtml(portal.description) + "</p>" +
+          '<span class="course-portal-domain">' + escapeHtml(portal.domain) + "</span>" +
+          "</div>" +
+          '<div class="course-portal-actions">' +
+          '<a href="' +
+          escapeHtml(portal.href) +
+          '" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn--sm">' +
+          "<span>前往課程網站</span>" +
+          ICONS.external +
+          "</a>" +
+          '<button type="button" class="btn btn-secondary btn--sm" data-copy-url="' +
+          escapeHtml(portal.href) +
+          '" data-copy-label="' +
+          escapeHtml(portal.label) +
+          '">' +
+          ICONS.copy +
+          "<span>複製網址</span>" +
+          "</button>" +
+          "</div>" +
+          "</section>"
+        : "";
       const html =
         '<div class="semester-stack">' +
+        portalBannerHtml +
         grade.semesters
           .map(function (sem) {
             const paragraphsHtml = sem.paragraphs

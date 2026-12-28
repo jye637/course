@@ -12,8 +12,8 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261226" />
-  <script src="js/app.js?v=20261226" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261228" />
+  <script src="js/app.js?v=20261228" defer></script>
 </head>
 
 <body>
@@ -426,93 +426,135 @@
         </div>
       </div>
 
-      <p class="section-desc" style="max-width: none; margin-bottom: 1.15rem;">點選年級卡片即可查看上下學期課程主題、工具平台與相關教材；列印本頁時將自動輸出全校課程總表。</p>
+      <p class="section-desc" style="max-width: none; margin-bottom: 1.15rem;">點選年級卡片可查看上下學期課程主題、工具平台與教材；四、六年級另提供專屬資訊課程網站直連入口，列印本頁時將自動輸出全校課程總表。</p>
 
       <!-- 視圖 A：年級卡片 -->
       <div id="courses-cards-view" class="courses-grid">
-        <button type="button" class="course-card course-card--navy" data-modal-key="3">
-          <div class="course-code-row">
-            <span class="course-code">GRADE 03</span>
-            <span class="badge badge--navy">基礎操作</span>
+        <article class="course-card course-card--navy">
+          <button type="button" class="course-card-body" data-modal-key="3">
+            <div class="course-code-row">
+              <span class="course-code">GRADE 03</span>
+              <span class="badge badge--navy">基礎操作</span>
+            </div>
+            <h3 class="course-grade-title">三年級</h3>
+            <p class="course-summary">創意貼圖秀、網路小玩咖</p>
+            <div class="course-tags">
+              <span class="badge badge--navy">小畫家</span>
+              <span class="badge badge--navy">喜閱網</span>
+              <span class="badge badge--navy">E-game</span>
+            </div>
+          </button>
+          <div class="course-card-footer no-print">
+            <button type="button" class="course-action-btn" data-modal-key="3">
+              <span>查看課程內容</span>
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
           </div>
-          <h3 class="course-grade-title">三年級</h3>
-          <p class="course-summary">創意貼圖秀、網路小玩咖</p>
-          <div class="course-tags">
-            <span class="badge badge--navy">小畫家</span>
-            <span class="badge badge--navy">喜閱網</span>
-            <span class="badge badge--navy">E-game</span>
-          </div>
-          <span class="course-action">
-            <span>查看課程內容</span>
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </span>
-        </button>
+        </article>
 
-        <button type="button" class="course-card course-card--jade" data-modal-key="4">
-          <div class="course-code-row">
-            <span class="course-code">GRADE 04</span>
-            <span class="badge badge--jade">文書設計</span>
+        <article class="course-card course-card--jade">
+          <button type="button" class="course-card-body" data-modal-key="4">
+            <div class="course-code-row">
+              <span class="course-code">GRADE 04</span>
+              <span class="badge badge--jade">文書設計</span>
+            </div>
+            <h3 class="course-grade-title">四年級</h3>
+            <p class="course-summary">i 路竹 e 遊趣、藝起玩科技</p>
+            <div class="course-tags">
+              <span class="badge badge--jade">Word</span>
+              <span class="badge badge--jade">InkScape</span>
+              <span class="badge badge--jade">Canva</span>
+            </div>
+          </button>
+          <div class="course-card-footer no-print">
+            <button type="button" class="course-action-btn" data-modal-key="4">
+              <span>課程簡介</span>
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <a
+              href="https://jye637.synology.me/yu-chieh/it-courses/grade4/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn--sm"
+            >
+              <span>課程網站</span>
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
           </div>
-          <h3 class="course-grade-title">四年級</h3>
-          <p class="course-summary">i 路竹 e 遊趣、藝起玩科技</p>
-          <div class="course-tags">
-            <span class="badge badge--jade">Word</span>
-            <span class="badge badge--jade">InkScape</span>
-            <span class="badge badge--jade">Canva</span>
-          </div>
-          <span class="course-action">
-            <span>查看課程內容</span>
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </span>
-        </button>
+        </article>
 
-        <button type="button" class="course-card course-card--brass" data-modal-key="5">
-          <div class="course-code-row">
-            <span class="course-code">GRADE 05</span>
-            <span class="badge badge--brass">程式邏輯</span>
+        <article class="course-card course-card--brass">
+          <button type="button" class="course-card-body" data-modal-key="5">
+            <div class="course-code-row">
+              <span class="course-code">GRADE 05</span>
+              <span class="badge badge--brass">程式邏輯</span>
+            </div>
+            <h3 class="course-grade-title">五年級</h3>
+            <p class="course-summary">Scratch i 路竹、I 遊戲</p>
+            <div class="course-tags">
+              <span class="badge badge--brass">Scratch</span>
+              <span class="badge badge--brass">動畫腳本</span>
+              <span class="badge badge--brass">遊戲設計</span>
+            </div>
+          </button>
+          <div class="course-card-footer no-print">
+            <button type="button" class="course-action-btn" data-modal-key="5">
+              <span>查看課程內容</span>
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
           </div>
-          <h3 class="course-grade-title">五年級</h3>
-          <p class="course-summary">Scratch i 路竹、I 遊戲</p>
-          <div class="course-tags">
-            <span class="badge badge--brass">Scratch</span>
-            <span class="badge badge--brass">動畫腳本</span>
-            <span class="badge badge--brass">遊戲設計</span>
-          </div>
-          <span class="course-action">
-            <span>查看課程內容</span>
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </span>
-        </button>
+        </article>
 
-        <button type="button" class="course-card course-card--vermilion" data-modal-key="6">
-          <div class="course-code-row">
-            <span class="course-code">GRADE 06</span>
-            <span class="badge badge--vermilion">專題實作</span>
+        <article class="course-card course-card--vermilion">
+          <button type="button" class="course-card-body" data-modal-key="6">
+            <div class="course-code-row">
+              <span class="course-code">GRADE 06</span>
+              <span class="badge badge--vermilion">專題實作</span>
+            </div>
+            <h3 class="course-grade-title">六年級</h3>
+            <p class="course-summary">智慧農場、智慧小車、影片魔術師</p>
+            <div class="course-tags">
+              <span class="badge badge--vermilion">micro:bit</span>
+              <span class="badge badge--vermilion">MakeCode</span>
+              <span class="badge badge--vermilion">威力導演</span>
+            </div>
+          </button>
+          <div class="course-card-footer no-print">
+            <button type="button" class="course-action-btn" data-modal-key="6">
+              <span>課程簡介</span>
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <a
+              href="https://jye637.synology.me/yu-chieh/it-courses/grade6/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn--sm"
+            >
+              <span>課程網站</span>
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
           </div>
-          <h3 class="course-grade-title">六年級</h3>
-          <p class="course-summary">智慧農場、智慧小車、影片魔術師</p>
-          <div class="course-tags">
-            <span class="badge badge--vermilion">micro:bit</span>
-            <span class="badge badge--vermilion">MakeCode</span>
-            <span class="badge badge--vermilion">威力導演</span>
-          </div>
-          <span class="course-action">
-            <span>查看課程內容</span>
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </span>
-        </button>
+        </article>
       </div>
 
       <!-- 視圖 B：全校課程總表（由 app.js 依結構化資料動態同步渲染，亦供 A4 列印輸出） -->
